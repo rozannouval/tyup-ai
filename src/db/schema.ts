@@ -1,38 +1,40 @@
-import { pgTable, text, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
-// --- Users Table (Sinkron dengan Clerk) ---
-// Kita akan simpan ID dari Clerk (misal: user_2xJ...) sebagai Primary Key
 export const users = pgTable("user", {
-  id: text("id").primaryKey(), // ID dari Clerk
+  id: text("id").primaryKey(),
   email: text("email").notNull(),
-  name: text("name"),
-  imageUrl: text("imageUrl"),
-  createdAt: timestamp("createdAt").defaultNow(),
+  username: text("username").notNull(),
+  displayName: text("display_name"),
+  imageUrl: text("image_url"),
+  provider: text("provider", { enum: ["google", "github"] }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-// --- Chat & Messages (Tetap sama) ---
 export const chats = pgTable("chat", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  userId: text("userId")
+  userId: text("user_id")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
-  title: text("title").notNull().default("New Chat"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  title: text("title").notNull().default("Chat Baru"),
+  model: text("model").notNull().default("llama-3.3-70b-versatile"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const messages = pgTable("message", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  chatId: text("chatId")
+  chatId: text("chat_id")
     .notNull()
     .references(() => chats.id, { onDelete: "cascade" }),
   role: text("role", { enum: ["user", "assistant"] }).notNull(),
   content: text("content").notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 // --- Relations ---

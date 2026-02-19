@@ -1,0 +1,11 @@
+.next/dev/types/validator.ts(53,39): error TS2307: Cannot find module '../../../src/app/chat/page.js' or its corresponding type declarations.
+src/app/api/chat/route.ts(3,27): error TS2724: '"ai"' has no exported member named 'Message'. Did you mean 'UIMessage'?
+src/app/api/chat/route.ts(43,19): error TS2551: Property 'toDataStreamResponse' does not exist on type 'StreamTextResult<ToolSet, Output<string, string, never>>'. Did you mean 'toTextStreamResponse'?
+src/app/api/chat/route.ts(104,17): error TS2551: Property 'toDataStreamResponse' does not exist on type 'StreamTextResult<ToolSet, Output<string, string, never>>'. Did you mean 'toTextStreamResponse'?
+src/components/chat-interface.tsx(45,21): error TS2339: Property 'input' does not exist on type 'UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>'.
+src/components/chat-interface.tsx(45,28): error TS2339: Property 'handleInputChange' does not exist on type 'UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>'.
+src/components/chat-interface.tsx(45,47): error TS2339: Property 'handleSubmit' does not exist on type 'UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>'.
+src/components/chat-interface.tsx(45,61): error TS2339: Property 'isLoading' does not exist on type 'UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>'.
+src/components/chat-interface.tsx(47,7): error TS2353: Object literal may only specify known properties, and 'api' does not exist in type 'UseChatOptions<UIMessage<unknown, UIDataTypes, UITools>>'.
+src/components/chat-interface.tsx(53,20): error TS7006: Parameter 'response' implicitly has an 'any' type.
+src/components/chat-interface.tsx(216,38): error TS2339: Property 'content' does not exist on type 'UIMessage<unknown, UIDataTypes, UITools>'.

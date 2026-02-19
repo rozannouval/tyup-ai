@@ -4,26 +4,36 @@ import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 export async function getAuthenticatedUser() {
-  const user = await currentUser();
-
-  if (!user) {
-    return null;
-  }
+  const clerkUser = await currentUser();
+  if (!clerkUser) return null;
 
   const existingUser = await db.query.users.findFirst({
-    where: eq(users.id, user.id),
+    where: eq(users.id, clerkUser.id),
   });
 
-  if (!existingUser) {
-    const email = user.emailAddresses[0]?.emailAddress ?? "no-email";
+  if (existingUser) return existingUser;
 
-    await db.insert(users).values({
-      id: user.id,
-      email: email,
-      name: user.fullName || user.firstName || "Anonymous",
-      imageUrl: user.imageUrl,
-    });
-  }
+  const email =
+    clerkUser.emailAddresses[0]?.emailAddress ?? "no-email";
+  const githubUsername =
+    clerkUser.externalAccounts?.find((a) => a.provider === "oauth_github")
+      ?.username ?? null;
 
-  return user;
+  const provider = githubUsername ? "github" : "google";
+  const username =
+    provider === "github" ? (githubUsername ?? email) : email;
+
+  const [newUser] = await db
+    .insert(users)
+    .values({
+      id: clerkUser.id,
+      email,
+      username,
+      displayName: clerkUser.fullName || clerkUser.firstName || null,
+      imageUrl: clerkUser.imageUrl,
+      provider,
+    })
+    .returning();
+
+  return newUser;
 }
